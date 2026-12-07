@@ -77,7 +77,6 @@ export class EventService {
     }
 
     do {
-      await sleep(500);
       let events = await this._fetchEventsFromArtsData(source , batchSize , offset , queryVersion);
       if (events === null) {
         if (tries !== maxTry) {
@@ -99,7 +98,6 @@ export class EventService {
       const fetchedEventCount = events.length;
       let syncCount = 0;
       for (const event of events) {
-        await sleep(500);
         syncCount++;
         totalCount++;
         try {
