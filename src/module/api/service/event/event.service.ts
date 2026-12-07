@@ -99,6 +99,7 @@ export class EventService {
       const fetchedEventCount = events.length;
       let syncCount = 0;
       for (const event of events) {
+        await sleep(500);
         syncCount++;
         totalCount++;
         try {
