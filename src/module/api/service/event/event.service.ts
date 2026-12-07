@@ -92,7 +92,7 @@ export class EventService {
           break;
         }
       }
-      if (!events?.length || events?.length < batchSize) {
+      if (!events?.length) {
         hasNext = false;
       }
       tries = 0;
