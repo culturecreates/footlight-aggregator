@@ -80,7 +80,7 @@ export class EventService {
       let events = await this._fetchEventsFromArtsData(source , batchSize , offset , queryVersion);
       if (events === null) {
         if (tries !== maxTry) {
-          await sleep(1000);
+          await sleep(600);
           await this._loggerService.errorLogs(`Unable to fetch Events from Arts Data for Batch ${batch}`);
           tries++;
           offset = offset + batchSize;
