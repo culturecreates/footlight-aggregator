@@ -24,6 +24,7 @@ import { EntityPredicates , EventPredicates } from '../../constants/artsdata-url
 import { Filters } from '../../model/FilterCondition.model';
 import { FilterEntityHelper } from '../../helper/filter-entity.helper';
 import { EVENT_CONFIGURATIONS } from '../../config';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 @Injectable()
 export class EventService {
@@ -76,6 +77,7 @@ export class EventService {
     }
 
     do {
+      await sleep(500);
       let events = await this._fetchEventsFromArtsData(source , batchSize , offset , queryVersion);
       if (events === null) {
         if (tries !== maxTry) {
@@ -90,7 +92,7 @@ export class EventService {
           break;
         }
       }
-      if (!events?.length) {
+      if (!events?.length || events?.length < batchSize) {
         hasNext = false;
       }
       tries = 0;
@@ -382,7 +384,8 @@ export class EventService {
     url = artsDataUrl + '&source=' + source + '&limit=' + limit + '&offset=' + offset;
 
     this._loggerService.infoLogs(`Fetching Events From ArtsData.\n\tSource: ${source}\n\tUrl: ${url}.\n`);
-    const artsDataResponse = await SharedService.fetchUrl(url);
+    const headers = { userAgent: 'Footlight-Aggregator/1.0.0 (https://github.com/footlight-data/footlight-aggregator; )' };
+    const artsDataResponse = await SharedService.fetchUrl(url , headers);
     if (artsDataResponse?.status !== HttpStatus.OK) {
       return null;
     }
