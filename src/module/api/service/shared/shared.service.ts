@@ -20,7 +20,7 @@ export class SharedService {
 
   public static async fetchFromArtsDataById(id: string , baseUrl: string) {
     const url = baseUrl.replace(ArtsDataConstants.ARTS_DATA_ID.toString() , id);
-    await sleep(100);
+    await sleep(1000);
     const artsDataResponse = await this.fetchUrl(url);
     return artsDataResponse?.data?.data?.[0];
   }

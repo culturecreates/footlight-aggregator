@@ -24,6 +24,7 @@ import { EntityPredicates , EventPredicates } from '../../constants/artsdata-url
 import { Filters } from '../../model/FilterCondition.model';
 import { FilterEntityHelper } from '../../helper/filter-entity.helper';
 import { EVENT_CONFIGURATIONS } from '../../config';
+import { setTimeout as sleep } from 'timers/promises';
 
 @Injectable()
 export class EventService {
@@ -79,6 +80,7 @@ export class EventService {
       let events = await this._fetchEventsFromArtsData(source , batchSize , offset , queryVersion);
       if (events === null) {
         if (tries !== maxTry) {
+          await sleep(1000);
           await this._loggerService.errorLogs(`Unable to fetch Events from Arts Data for Batch ${batch}`);
           tries++;
           offset = offset + batchSize;
