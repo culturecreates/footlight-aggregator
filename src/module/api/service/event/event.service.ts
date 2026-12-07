@@ -24,7 +24,6 @@ import { EntityPredicates , EventPredicates } from '../../constants/artsdata-url
 import { Filters } from '../../model/FilterCondition.model';
 import { FilterEntityHelper } from '../../helper/filter-entity.helper';
 import { EVENT_CONFIGURATIONS } from '../../config';
-import { setTimeout as sleep } from 'node:timers/promises';
 
 @Injectable()
 export class EventService {

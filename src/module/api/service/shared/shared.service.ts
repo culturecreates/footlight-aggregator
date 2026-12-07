@@ -8,6 +8,7 @@ import { LoggerService } from '..';
 import { HEADER } from '../../config';
 import { SameAs } from '../../model';
 import { EventPredicates } from '../../constants/artsdata-urls/rdf-types.constants';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 @Injectable()
 export class SharedService {
@@ -19,6 +20,7 @@ export class SharedService {
 
   public static async fetchFromArtsDataById(id: string , baseUrl: string) {
     const url = baseUrl.replace(ArtsDataConstants.ARTS_DATA_ID.toString() , id);
+    await sleep(100);
     const artsDataResponse = await this.fetchUrl(url);
     return artsDataResponse?.data?.data?.[0];
   }
