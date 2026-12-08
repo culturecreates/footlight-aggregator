@@ -31,13 +31,15 @@ export class PersonOrganizationService {
     const personOrganizations = [];
     for (const uri of entityUris) {
       const id = uri.replace(ArtsDataConstants.RESOURCE_URI_PREFIX , "");
-      const entityFetched = await this.getPersonOrganizationDetailsFromArtsdata(id , filters);
       const synchronisedPersonOrOrganization = this.synchronisedPersonOrganizationMap.get(id);
       if (synchronisedPersonOrOrganization) {
         this._loggerService.infoLogs(`\tThe Person/Organization with Artsdata id :${id} is already synced during this process.`);
         personOrganizations.push(synchronisedPersonOrOrganization);
         continue;
       }
+
+      const entityFetched = await this.getPersonOrganizationDetailsFromArtsdata(id , filters);
+
       if (entityFetched) {
         const { alternateName , contactPoint , url , name , description } = entityFetched;
           entityFetched.url=  url?.length ? url?.filter(url=>url.uri): url;
