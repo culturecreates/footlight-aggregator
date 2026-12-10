@@ -121,7 +121,7 @@ export class SharedService {
         `\tAdded Entity (${response.id} : ${body.uri}) to Footlight!` ,
       );
       return { status: status , id: response.id };
-    } else if (status === HttpStatus.CONFLICT) {
+    } else if (status === HttpStatus.CONFLICT || status === HttpStatus.UNPROCESSABLE_ENTITY) {
       const existingEntityId = await response.error;
       const existingEntity = await this._getEntityFromFootlight(
         calendarId ,
@@ -147,7 +147,9 @@ export class SharedService {
           return { status: updateResponse.status, id: existingEntityId };
         } else {
           this._loggerService(
-            `\tUpdating Entity (${existingEntityId}) failed!` ,
+            `\tUpdating Entity (${existingEntityId}) failed!.
+            \tReason: ${updateResponse.response.message}
+            \tevent id: ${updateResponse.response.error}` ,
           );
           return { status: updateResponse.status, id: existingEntityId };
         }
