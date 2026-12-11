@@ -1,0 +1,23 @@
+name: Import orion/brantfordsymphony-ca
+
+on:
+  workflow_dispatch:
+#  schedule:
+#    - cron: "0 8 * * 4" # Run at 4:00 AM ET every Thursday
+
+jobs:
+  push-to-cms:
+    uses: culturecreates/footlight-aggregator/.github/workflows/import-data-to-cms.yml@main
+    with:
+      cms_referer_header: ${{ vars.CMS_REFERER_HEADER }}
+      aggregator_username: ${{ vars.AGGREGATOR_USER_BRANTFORDSYMPHONY }}
+      source_url: http://kg.artsdata.ca/capacoa/artsdata-orion/brantfordsymphony-ca
+      footlight_base_url: https://api-cms.footlight.io
+      footlight_calendar_id: orchestras-canada
+      batch_size: 5
+    #      mapping_file_url: https://raw.githubusercontent.com/culturecreates/footlight-aggregator/main/data/minotaure-mapping.json
+    secrets:
+      aggregator_password: ${{ secrets.AGGREGATOR_PASSWORD_BRANTFORDSYMPHONY }}
+      datadog_token: ${{ secrets.DATA_DOG_CLIENT_TOKEN }}
+      AWS_SES_ACCESS_KEY: ${{ secrets.AWS_SES_ACCESS_KEY }}
+      AWS_SES_SECRET_ACCESS_KEY: ${{ secrets.AWS_SES_SECRET_ACCESS_KEY }}
