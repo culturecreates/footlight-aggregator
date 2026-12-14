@@ -14,5 +14,6 @@ export enum EventType {
 export enum QueryVersion {
   V3 = 'V3',
   V4 = 'V4' ,
+  CORE = 'CORE' ,
   V_CROWS_THEATRE = 'V_CROWS_THEATRE' ,
 }

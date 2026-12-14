@@ -3,6 +3,8 @@ export const ArtsDataAPIUrl = {
     'https://api.artsdata.ca/query?sparql=https://raw.githubusercontent.com/culturecreates/footlight-aggregator/main/sparql/query-events-v3.sparql&frame=event_footlight&format=json' ,
   EVENTS_V4:
     'https://api.artsdata.ca/query?sparql=https://raw.githubusercontent.com/culturecreates/footlight-aggregator/main/sparql/query-events-v4.sparql&frame=event_footlight&format=json' ,
+  CORE:
+    'https://api.artsdata.ca/query?sparql=https://raw.githubusercontent.com/culturecreates/footlight-aggregator/main/sparql/query-events-core.sparql&frame=event_footlight&format=json' ,
   CROWS_THEATRE_EVENTS:
     'https://api.artsdata.ca/query?sparql=https://raw.githubusercontent.com/culturecreates/footlight-aggregator/main/sparql/query-events-crows-theatre.sparql&frame=event_footlight&format=json' ,
   PLACE_BY_ID:
