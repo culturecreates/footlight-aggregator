@@ -12,7 +12,7 @@
 #
 PREFIX schema: <http://schema.org/>
 PREFIX ado: <http://kg.artsdata.ca/ontology/>
-PREFIX adr: <http://kg.artsdata.ca/resource>
+PREFIX adr: <http://kg.artsdata.ca/resource/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 construct {
     ?event a ?event_type .
@@ -29,7 +29,7 @@ construct {
     schema:additionalType ?additionalType ;
     schema:recordedIn ?recordedIn_str ;
     schema:audience ?audience ;
-    schema:sameAs ?self_adid , ?event , ?social_uri ;
+    schema:sameAs ?event , ?social_uri ;
     schema:subEvent ?subEvent ;
     schema:contactPoint ?contact_point .
     ?place_coalesced a schema:Place .
@@ -52,7 +52,7 @@ construct {
 }
 where {
     {
-        select distinct ?event_adid ?event where {
+        select distinct ?event where {
             {
                 {
                     graph <http://kg.artsdata.ca/core> {
@@ -62,9 +62,6 @@ where {
                         ?event a ?type ;
                         ado:hasEventTypeConcept adr:DancePerformance.
                     }
-
-                    ?event schema:sameAs ?event_adid.
-                    ?event_adid a ado:Event.
 
                     # Remove events that are sub-events of an event series.
                     filter(not exists {
@@ -241,5 +238,5 @@ where {
         filter(contains(str(?performer_adid),"kg.artsdata.ca/resource/K"))
     }
     bind(URI(coalesce( ?performer_adid, ?performer_adid_uri, ?performer)) as ?performer_coalesced)
-    bind(?event_adid as ?self_adid)
+
 }
