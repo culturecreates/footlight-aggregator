@@ -59,7 +59,7 @@ where {
                             schema:Event schema:EventSeries
                         }
                         ?event a ?type ;
-                        ado:hasEventTypeConcept ado:DancePerformance.
+                        ado:hasEventTypeConcept adr:DancePerformance.
                     }
 
                     ?event schema:sameAs ?event_adid.
