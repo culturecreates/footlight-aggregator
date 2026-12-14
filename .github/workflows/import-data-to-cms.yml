@@ -29,7 +29,7 @@ on:
       query_version:
         required: false
         type: string
-        default: "V3"
+        default: "V4"
       notify_artsdata_changes:
         required: false
         type: boolean
