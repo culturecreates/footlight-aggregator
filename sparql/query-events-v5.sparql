@@ -12,6 +12,7 @@
 #
 PREFIX schema: <http://schema.org/>
 PREFIX ado: <http://kg.artsdata.ca/ontology/>
+PREFIX adr: <http://kg.artsdata.ca/resource>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 construct {
     ?event a ?event_type .
